@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja">
-      <meta name="theme-color" content="#0b6bcb">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b6bcb">
   <title>機械トラブル記録</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,15 +18,15 @@
     <label>サイズ <input type="text" id="size" placeholder="例: M8×25"></label>
     <label>値段（円） <input type="number" id="price" min="0"></label>
     <label>解決方法 <textarea id="solution" rows="3" required></textarea></label>
-    <label>写真（アプリ内専用保存）
-      <input type="file" id="photo" accept="image/*" capture="environment">
-    </label>
-       <button type="submit" id="submitBtn">登録する</button>
+    <label for="photo" class="camera-btn">カメラで撮影する</label>
+    <input type="file" id="photo" accept="image/*" capture="environment" class="file-input-hidden">
+    <div id="photoStatus" class="card-date">写真：未選択</div>
+    <button type="submit" id="submitBtn">登録する</button>
     <button type="button" id="cancelEditBtn" class="btn-secondary" hidden>編集をキャンセル</button>
   </form>
 
   <hr>
-    <div class="backup-bar">
+  <div class="backup-bar">
     <button type="button" id="exportBtn" class="btn-secondary">JSON書き出し</button>
     <button type="button" id="importAppendBtn">追加読み込み</button>
     <button type="button" id="importReplaceBtn" class="btn-danger">丸ごと復元</button>
@@ -36,7 +35,6 @@
   </div>
 
   <label>履歴検索 <input type="search" id="search" placeholder="機械名・部品名・解決方法で検索"></label>
-    <label>履歴検索 <input type="search" id="search" placeholder="機械名・部品名・解決方法で検索"></label>
   <div class="filter-bar">
     <label>開始日
       <input type="date" id="dateFrom">
@@ -54,11 +52,6 @@
   </div>
   <div id="list"></div>
 
-  <script src="app.js"></script>
-</body>
-</html>
-
-  <div id="list"></div>
   <div id="photoModal" class="photo-modal" hidden>
     <button type="button" id="closePhotoModalBtn" class="photo-modal-close">閉じる</button>
     <img id="photoModalImg" alt="拡大写真">

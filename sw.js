@@ -1,4 +1,4 @@
-const CACHE_NAME = "factory-trouble-v1";
+const CACHE_NAME1 = "factory-trouble-v1";
 const ASSETS = [
   "./",
   "./index.html",

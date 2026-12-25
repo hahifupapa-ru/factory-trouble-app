@@ -67,6 +67,8 @@ function resetEditMode() {
   editingId = null;
   editingPhotoBlob = null;
   editingCreatedAt = null;
+  const photoStatus = document.getElementById("photoStatus");
+  if (photoStatus) photoStatus.textContent = "写真：未選択";
 
   document.getElementById("troubleForm").reset();
   document.getElementById("submitBtn").textContent = "登録する";
@@ -451,3 +453,8 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+document.getElementById("photo").addEventListener("change", (e) => {
+  const status = document.getElementById("photoStatus");
+  if (!status) return;
+  status.textContent = e.target.files[0] ? `写真：${e.target.files[0].name}` : "写真：未選択";
+});
